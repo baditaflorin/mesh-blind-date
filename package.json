@@ -1,7 +1,7 @@
 {
   "name": "mesh-blind-date",
   "version": "0.1.1",
-  "description": "Speed-dating style rotation — fill a profile, system reveals mutual interest at end",
+  "description": "Fill in a profile, tap like or pass, and see only the likes that go both ways",
   "type": "module",
   "private": false,
   "homepage": "https://baditaflorin.github.io/mesh-blind-date/",
