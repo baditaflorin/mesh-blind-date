@@ -4,7 +4,7 @@
 [![version](https://img.shields.io/badge/version-0.1.1-blue)](https://github.com/baditaflorin/mesh-blind-date/blob/main/package.json)
 [![license](https://img.shields.io/badge/license-MIT-green)](./LICENSE)
 
-> Speed-dating style rotation — fill a profile, system reveals mutual interest at end
+> Fill in a profile, tap like or pass, and see only the likes that go both ways
 
 **Live → https://baditaflorin.github.io/mesh-blind-date/**
 
@@ -77,6 +77,10 @@ bash ../mesh-common/scripts/screenshot-app.sh    # regenerate docs/screenshot.pn
 ```
 
 ## Privacy
+
+**Who can read an answer.** Each phone makes a key when the page opens and shares only the public half. A like or a pass is locked for one pair of phones (X25519, AES-GCM), so a third phone, or anybody who looks into the shared data, sees that you answered somebody, but not what. A like and a pass look the same from outside.
+
+**What stays open.** The app opens an answer only when you said yes too. But the phone of the other person holds the key for it, so somebody who changes the app on their own phone could find out that you liked them. The keys are not signed: a phone with a changed app could also pretend to be somebody else in the room. When you reload the page, your phone gets a new key and your answers are gone.
 
 See `docs/privacy.md` for the threat model — what other peers in the mesh see, what the self-hosted infra sees, what stays local.
 
